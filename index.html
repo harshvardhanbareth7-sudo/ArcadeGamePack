@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neon Arcade</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);
+    color:white;
+    min-height:100vh;
+}
+
+/* Arcade Border */
+.arcade-frame{
+    margin:20px;
+    padding:20px;
+    border-radius:25px;
+    border:6px solid transparent;
+    border-image:linear-gradient(45deg,#ff00cc,#00fff7,#ff00cc);
+    border-image-slice:1;
+    box-shadow:0 0 25px #ff00cc,0 0 50px #00fff7;
+}
+
+/* Header */
+header{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+header h1{
+    font-family:'Orbitron',sans-serif;
+    font-size:3rem;
+    background:linear-gradient(90deg,#ff00cc,#00fff7);
+
+    background-clip:text;
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+
+    color:#ff00cc;
+}
+
+/* Search Section */
+.search-bar{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    justify-content:center;
+    margin-bottom:30px;
+}
+
+.search-bar input,
+.search-bar select{
+    padding:10px 15px;
+    border-radius:10px;
+    border:none;
+    background:rgba(255,255,255,0.1);
+    color:white;
+    backdrop-filter:blur(8px);
+}
+
+.search-bar button{
+    padding:10px 20px;
+    border-radius:10px;
+    border:none;
+    font-weight:bold;
+    cursor:pointer;
+    background:linear-gradient(90deg,#ff00cc,#00fff7);
+    transition:0.3s;
+}
+
+.search-bar button:hover{
+    transform:scale(1.1);
+}
+
+/* Game Grid */
+.game-display{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+/* Game Card */
+.game-card{
+    background:rgba(255,255,255,0.05);
+    border-radius:15px;
+    padding:15px;
+    text-align:center;
+    backdrop-filter:blur(10px);
+    border:2px solid rgba(255,255,255,0.1);
+    transition:0.3s;
+}
+
+.game-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 0 20px #00fff7;
+}
+
+/* Game Image */
+.game-card img{
+    width:100%;
+    height:150px;
+    object-fit:cover;
+    border-radius:10px;
+    margin-bottom:10px;
+}
+
+/* Placeholder */
+.placeholder{
+    width:100%;
+    height:150px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:rgba(255,255,255,0.08);
+    border-radius:10px;
+    margin-bottom:10px;
+    font-size:0.9rem;
+    opacity:0.6;
+}
+
+footer{
+    margin-top:30px;
+    text-align:center;
+    font-size:0.8rem;
+    opacity:0.5;
+}
+
+</style>
+</head>
+<body>
+
+<div class="arcade-frame">
+
+<header>
+    <h1>NEON ARCADE</h1>
+</header>
+
+<section class="search-bar">
+    <input type="text" id="searchName" placeholder="Search by Name">
+
+    <select id="searchType">
+        <option value="">Type</option>
+        <option value="Board">Board</option>
+        <option value="Arcade">Arcade</option>
+        <option value="Sports">Sports</option>
+        <option value="Card">Card</option>
+        <option value="Puzzle">Puzzle</option>
+        <option value="Racing">Racing</option>
+        <option value="Action">Action</option>
+    </select>
+
+    <select id="searchStyle">
+        <option value="">Style</option>
+        <option value="Classic">Classic</option>
+        <option value="Retro">Retro</option>
+        <option value="Modern">Modern</option>
+        <option value="Arcade">Arcade</option>
+        <option value="Minimal">Minimal</option>
+    </select>
+
+    <button onclick="searchGames()">Search</button>
+</section>
+
+<section class="game-display" id="gameDisplay">
+
+    <!-- Example With Image -->
+    <div class="game-card" data-name="Ludo" data-type="Board" data-style="Classic">
+        <img src="images/ludo.jpg" alt="Ludo">
+        <h3>Ludo</h3>
+        <p>Board | Classic</p>
+    </div>
+
+    <!-- Example Without Image -->
+    <div class="game-card" data-name="Snake" data-type="Arcade" data-style="Retro">
+        <div class="placeholder">No Image</div>
+        <h3>Snake</h3>
+        <p>Arcade | Retro</p>
+    </div>
+
+    <div class="game-card" data-name="Chess" data-type="Board" data-style="Classic">
+        <img src="images/chess.jpg" alt="Chess">
+        <h3>Chess</h3>
+        <p>Board | Classic</p>
+    </div>
+
+    <div class="game-card" data-name="Car Racing" data-type="Racing" data-style="Modern">
+        <img src="images/car-racing.jpg" alt="Car Racing">
+        <h3>Car Racing</h3>
+        <p>Racing | Modern</p>
+    </div>
+
+    <div class="game-card" data-name="Candy Crash" data-type="Puzzle" data-style="Modern">
+        <img src="images/candy.jpg" alt="Candy Crash">
+        <h3>Candy Crash</h3>
+        <p>Puzzle | Modern</p>
+    </div>
+
+    <div class="game-card" data-name="Shooting" data-type="Arcade" data-style="Retro">
+        <div class="placeholder">No Image</div>
+        <h3>Snake</h3>
+        <p>Arcade | Retro</p>
+    </div>
+
+    <div class="game-card" data-name="Bike Racing" data-type="Board" data-style="Classic">
+        <img src="images/chess.jpg" alt="Chess">
+        <h3>Chess</h3>
+        <p>Board | Classic</p>
+    </div>
+
+    <div class="game-card" data-name="Tom and Jerry" data-type="Racing" data-style="Modern">
+        <img src="images/car-racing.jpg" alt="Car Racing">
+        <h3>Car Racing</h3>
+        <p>Racing | Modern</p>
+    </div>
+
+    <div class="game-card" data-name="Carrom" data-type="Puzzle" data-style="Modern">
+        <img src="images/candy.jpg" alt="Candy Crash">
+        <h3>Candy Crash</h3>
+        <p>Puzzle | Modern</p>
+    </div>
+
+    <div class="game-card" data-name="Piano" data-type="Arcade" data-style="Retro">
+        <div class="placeholder">No Image</div>
+        <h3>Snake</h3>
+        <p>Arcade | Retro</p>
+    </div>
+
+    <div class="game-card" data-name="Bird Shooting" data-type="Board" data-style="Classic">
+        <img src="images/chess.jpg" alt="Chess">
+        <h3>Chess</h3>
+        <p>Board | Classic</p>
+    </div>
+
+    <div class="game-card" data-name="Ball Bounce" data-type="Racing" data-style="Modern">
+        <img src="images/car-racing.jpg" alt="Car Racing">
+        <h3>Car Racing</h3>
+        <p>Racing | Modern</p>
+    </div>
+
+    <div class="game-card" data-name="Archery" data-type="Puzzle" data-style="Modern">
+        <img src="images/candy.jpg" alt="Candy Crash">
+        <h3>Candy Crash</h3>
+        <p>Puzzle | Modern</p>
+    </div>
+
+    <div class="game-card" data-name="Word Catching" data-type="Arcade" data-style="Retro">
+        <div class="placeholder">No Image</div>
+        <h3>Snake</h3>
+        <p>Arcade | Retro</p>
+    </div>
+
+    <div class="game-card" data-name="Gta-infinity" data-type="Board" data-style="Classic">
+        <img src="images/chess.jpg" alt="Chess">
+        <h3>Chess</h3>
+        <p>Board | Classic</p>
+    </div>
+
+    <div class="game-card" data-name="Jump" data-type="Racing" data-style="Modern">
+        <img src="images/car-racing.jpg" alt="Car Racing">
+        <h3>Car Racing</h3>
+        <p>Racing | Modern</p>
+    </div>
+
+    <div class="game-card" data-name="Spiderman" data-type="Puzzle" data-style="Modern">
+        <img src="images/candy.jpg" alt="Candy Crash">
+        <h3>Candy Crash</h3>
+        <p>Puzzle | Modern</p>
+    </div>
+
+    <div class="game-card" data-name="Be Alive" data-type="Arcade" data-style="Retro">
+        <div class="placeholder">No Image</div>
+        <h3>Snake</h3>
+        <p>Arcade | Retro</p>
+    </div>
+
+    <div class="game-card" data-name="COD" data-type="Board" data-style="Classic">
+        <img src="images/chess.jpg" alt="Chess">
+        <h3>Chess</h3>
+        <p>Board | Classic</p>
+    </div>
+
+    <div class="game-card" data-name="Plane" data-type="Racing" data-style="Modern">
+        <img src="images/car-racing.jpg" alt="Car Racing">
+        <h3>Car Racing</h3>
+        <p>Racing | Modern</p>
+    </div>
+
+    <div class="game-card" data-name="Truck" data-type="Puzzle" data-style="Modern">
+        <img src="images/candy.jpg" alt="Candy Crash">
+        <h3>Candy Crash</h3>
+        <p>Puzzle | Modern</p>
+    </div>
+
+    <div class="game-card" data-name="Boating" data-type="Arcade" data-style="Retro">
+        <div class="placeholder">No Image</div>
+        <h3>Snake</h3>
+        <p>Arcade | Retro</p>
+    </div>
+
+    <div class="game-card" data-name="Building Block" data-type="Board" data-style="Classic">
+        <img src="images/chess.jpg" alt="Chess">
+        <h3>Chess</h3>
+        <p>Board | Classic</p>
+    </div>
+
+    <div class="game-card" data-name="Running" data-type="Racing" data-style="Modern">
+        <img src="images/car-racing.jpg" alt="Car Racing">
+        <h3>Car Racing</h3>
+        <p>Racing | Modern</p>
+    </div>
+
+    <div class="game-card" data-name="Try To Kill Me" data-type="Puzzle" data-style="Modern">
+        <img src="images/candy.jpg" alt="Candy Crash">
+        <h3>Candy Crash</h3>
+        <p>Puzzle | Modern</p>
+    </div>
+
+</section>
+
+<footer>
+    © 2026 Neon Arcade 🎮 Stay Lit
+</footer>
+
+</div>
+
+<script>
+
+function searchGames(){
+    const name = document.getElementById('searchName').value.toLowerCase();
+    const type = document.getElementById('searchType').value;
+    const style = document.getElementById('searchStyle').value;
+
+    const games = document.querySelectorAll('.game-card');
+
+    games.forEach(game=>{
+        const gameName = game.dataset.name.toLowerCase();
+        const gameType = game.dataset.type;
+        const gameStyle = game.dataset.style;
+
+        if(
+            (name==="" || gameName.includes(name)) &&
+            (type==="" || gameType===type) &&
+            (style==="" || gameStyle===style)
+        ){
+            game.style.display="block";
+        }else{
+            game.style.display="none";
+        }
+    });
+}
+
+</script>
+
+</body>
+</html>
